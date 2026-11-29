@@ -50,21 +50,6 @@ jobs:
           key: pipeline-state-${{ github.run_id }}
           restore-keys: pipeline-state-
 
-      - name: Restore YouTube token (Cosmic Curious)
-        # To bring a new channel online later (e.g. Jungle Ke Dost):
-        # 1. Add a YOUTUBE_TOKEN_<CHANNEL> repo secret (Settings > Secrets
-        #    and variables > Actions), matching the process used here.
-        # 2. Add a step like this one for it, decoding into
-        #    tokens/<channel_id>_token.pickle.
-        # 3. Add its channel_id to ENABLED_CHANNELS below.
-        # Skipping any of these 3 steps means its scheduled uploads will
-        # fail with a missing-token error, not silently do nothing.
-        env:
-          TOKEN_COSMIC_CURIOUS: ${{ secrets.YOUTUBE_TOKEN_COSMIC_CURIOUS }}
-        run: |
-          mkdir -p tokens
-          echo "$TOKEN_COSMIC_CURIOUS" | base64 -d > tokens/cosmic_curious_token.pickle
-
       - name: Restore YouTube token (GTA Vibe)
         # Only written if the secret exists, so the workflow keeps working
         # before GTA Vibe is authorized.
